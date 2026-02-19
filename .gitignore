@@ -118,3 +118,8 @@ dist-ssr
 *.local
 .DS_Store
 Thumbs.db
+
+# Markdown files
+*.md
+
+*.md

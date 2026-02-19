@@ -27,6 +27,23 @@ const MOCK_USERS = {
     },
 };
 
+// Available departments for registration
+export const DEPARTMENTS = [
+    'Computer Science',
+    'Electronics & Communication',
+    'Mechanical Engineering',
+    'Civil Engineering',
+    'Information Science',
+    'Electrical Engineering',
+    'Chemical Engineering',
+    'Biotechnology',
+    'Mathematics',
+    'Physics',
+    'Chemistry',
+    'MBA',
+    'Other',
+];
+
 // ========================================
 // Auth Context
 // ========================================
@@ -70,6 +87,46 @@ export const AuthProvider = ({ children }) => {
     };
 
     /**
+     * Mock register — students only.
+     * Simulates account creation.
+     */
+    const register = async ({ name, email, password, department }) => {
+        setIsLoading(true);
+
+        // Simulate network delay
+        await new Promise((resolve) => setTimeout(resolve, 1000));
+
+        // Basic validation
+        if (!name || !email || !password || !department) {
+            setIsLoading(false);
+            throw new Error('All fields are required.');
+        }
+
+        if (!email.includes('@') || !email.includes('.')) {
+            setIsLoading(false);
+            throw new Error('Please use a valid college email address.');
+        }
+
+        if (password.length < 6) {
+            setIsLoading(false);
+            throw new Error('Password must be at least 6 characters.');
+        }
+
+        // Create mock student user
+        const newUser = {
+            uid: `stu-${Date.now()}`,
+            email,
+            name,
+            role: 'student',
+            department,
+        };
+
+        setUser(newUser);
+        setIsLoading(false);
+        return newUser;
+    };
+
+    /**
      * Logout — clears user state
      */
     const logout = () => {
@@ -81,6 +138,7 @@ export const AuthProvider = ({ children }) => {
         isLoading,
         isAuthenticated: !!user,
         login,
+        register,
         logout,
     };
 
